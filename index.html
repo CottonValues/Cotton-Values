@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt Me Values - Pets & Eggs Database</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --legendary: #ff9800;
+            --ultra-rare: #9c27b0;
+            --rare: #2196f3;
+            --uncommon: #4caf50;
+            --common: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 26px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin-left: 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+            background-color: white;
+            margin-bottom: 20px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .hero p {
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            color: #666;
+        }
+        
+        .search-box {
+            max-width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            background: #1a68e8;
+        }
+        
+        /* Filter Section */
+        .filters {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        /* Items Grid */
+        .items-section {
+            padding: 30px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: var(--secondary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .item-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-image {
+            height: 160px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+        
+        .item-info {
+            padding: 15px;
+        }
+        
+        .item-name {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .item-value {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .item-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .item-rarity {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .rarity-common {
+            background-color: var(--common);
+            color: #666;
+        }
+        
+        .rarity-uncommon {
+            background-color: var(--uncommon);
+            color: white;
+        }
+        
+        .rarity-rare {
+            background-color: var(--rare);
+            color: white;
+        }
+        
+        .rarity-ultra-rare {
+            background-color: var(--ultra-rare);
+            color: white;
+        }
+        
+        .rarity-legendary {
+            background-color: var(--legendary);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 30px 0 15px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-section p {
+            margin-bottom: 12px;
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 12px;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .admin-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.1);
+        }
+        
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .admin-content {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 95%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-header h2 {
+            color: var(--primary);
+        }
+        
+        .close-admin {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .item-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        
+        .item-list-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-actions button {
+            margin-left: 5px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .btn-edit {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* Access Link Section */
+        .access-link {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .access-link h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .access-link p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .link-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+            border: 1px dashed #ddd;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 10px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-content {
+                width: 95%;
+                margin: 10px auto;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .item-card {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🐶</span>
+                    <span>Adopt Me Values</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#pets">Pets</a></li>
+                        <li><a href="#eggs">Eggs</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Access Link Section -->
+    <section class="access-link">
+        <div class="container">
+            <h2>Adopt Me Pet & Egg Values Database</h2>
+            <p>Complete values for all Adopt Me pets and eggs. Updated regularly!</p>
+            <div class="link-box" id="website-link">
+                <!-- The link will be generated by JavaScript -->
+            </div>
+            <button class="copy-btn" id="copy-link">Copy Link</button>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Adopt Me Pet & Egg Values</h1>
+            <p>Find accurate values for all Adopt Me pets and eggs. Stay updated with current trading values!</p>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search for pets or eggs...">
+                <button id="search-btn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="pets">Pets Only</button>
+                <button class="filter-btn" data-filter="eggs">Eggs Only</button>
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn" data-rarity="all">All Rarities</button>
+                <button class="filter-btn" data-rarity="common">Common</button>
+                <button class="filter-btn" data-rarity="uncommon">Uncommon</button>
+                <button class="filter-btn" data-rarity="rare">Rare</button>
+                <button class="filter-btn" data-rarity="ultra-rare">Ultra Rare</button>
+                <button class="filter-btn" data-rarity="legendary">Legendary</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pets Section -->
+    <section class="items-section" id="pets">
+        <div class="container">
+            <h2 class="section-title">Pet Values</h2>
+            <div class="items-grid" id="pets-container">
+                <!-- Pet cards will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Eggs Section -->
+    <section class="items-section" id="eggs">
+        <div class="container">
+            <h2 class="section-title">Egg Values</h2>
+            <div class="items-grid" id="eggs-container">
+                <!-- Egg cards will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We provide accurate and up-to-date values for all Adopt Me pets and eggs. Our values are based on community feedback and trading trends.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#pets">Pet Values</a></li>
+                        <li><a href="#eggs">Egg Values</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Email: values@adoptme.com</p>
+                    <p>Discord: AdoptMeValues#1234</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Adopt Me Values. This is a fan-made site not affiliated with Adopt Me or Roblox.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel">
+        <button class="admin-btn" id="admin-toggle">
+            <i class="fas fa-cog"></i>
+        </button>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="admin-modal" id="admin-modal">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2>Website Editor</h2>
+                <button class="close-admin" id="close-admin">&times;</button>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="pets">Pets</button>
+                <button class="admin-tab" data-tab="eggs">Eggs</button>
+                <button class="admin-tab" data-tab="content">Content</button>
+                <button class="admin-tab" data-tab="settings">Settings</button>
+            </div>
+            
+            <div class="tab-content active" id="pets-tab">
+                <h3>Manage Pets</h3>
+                <div class="form-group">
+                    <label for="pet-name">Pet Name</label>
+                    <input type="text" id="pet-name" class="form-control" placeholder="e.g., Shadow Dragon">
+                </div>
+                <div class="form-group">
+                    <label for="pet-value">Value</label>
+                    <input type="text" id="pet-value" class="form-control" placeholder="e.g., High Tier Legendary">
+                </div>
+                <div class="form-group">
+                    <label for="pet-description">Description</label>
+                    <textarea id="pet-description" class="form-control" placeholder="Description of the pet"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="pet-rarity">Rarity</label>
+                    <select id="pet-rarity" class="form-control">
+                        <option value="common">Common</option>
+                        <option value="uncommon">Uncommon</option>
+                        <option value="rare">Rare</option>
+                        <option value="ultra-rare">Ultra Rare</option>
+                        <option value="legendary">Legendary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pet-icon">Icon (Emoji)</label>
+                    <input type="text" id="pet-icon" class="form-control" placeholder="e.g., 🐉" maxlength="2">
+                </div>
+                <button class="btn btn-primary btn-block" id="add-pet">Add Pet</button>
+                
+                <h3 style="margin-top: 20px;">Existing Pets</h3>
+                <div class="item-list" id="pet-list">
+                    <!-- Pets will be listed here -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="eggs-tab">
+                <h3>Manage Eggs</h3>
+                <div class="form-group">
+                    <label for="egg-name">Egg Name</label>
+                    <input type="text" id="egg-name" class="form-control" placeholder="e.g., Blue Egg">
+                </div>
+                <div class="form-group">
+                    <label for="egg-value">Value</label>
+                    <input type="text" id="egg-value" class="form-control" placeholder="e.g., High Tier Legendary">
+                </div>
+                <div class="form-group">
+                    <label for="egg-description">Description</label>
+                    <textarea id="egg-description" class="form-control" placeholder="Description of the egg"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="egg-rarity">Rarity</label>
+                    <select id="egg-rarity" class="form-control">
+                        <option value="common">Common</option>
+                        <option value="uncommon">Uncommon</option>
+                        <option value="rare">Rare</option>
+                        <option value="ultra-rare">Ultra Rare</option>
+                        <option value="legendary">Legendary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="egg-icon">Icon (Emoji)</label>
+                    <input type="text" id="egg-icon" class="form-control" placeholder="e.g., 🔵" maxlength="2">
+                </div>
+                <button class="btn btn-primary btn-block" id="add-egg">Add Egg</button>
+                
+                <h3 style="margin-top: 20px;">Existing Eggs</h3>
+                <div class="item-list" id="egg-list">
+                    <!-- Eggs will be listed here -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="content-tab">
+                <h3>Edit Website Content</h3>
+                <div class="form-group">
+                    <label for="site-title">Site Title</label>
+                    <input type="text" id="site-title" class="form-control" value="Adopt Me Values">
+                </div>
+                <div class="form-group">
+                    <label for="hero-title">Hero Title</label>
+                    <input type="text" id="hero-title" class="form-control" value="Adopt Me Pet & Egg Values">
+                </div>
+                <div class="form-group">
+                    <label for="hero-description">Hero Description</label>
+                    <textarea id="hero-description" class="form-control">Find accurate values for all Adopt Me pets and eggs. Stay updated with current trading values!</textarea>
+                </div>
+                <button class="btn btn-primary btn-block" id="save-content">Save Content</button>
+            </div>
+            
+            <div class="tab-content" id="settings-tab">
+                <h3>Website Settings</h3>
+                <div class="form-group">
+                    <label for="primary-color">Primary Color</label>
+                    <input type="color" id="primary-color" class="form-control" value="#6a11cb">
+                </div>
+                <div class="form-group">
+                    <label for="secondary-color">Secondary Color</label>
+                    <input type="color" id="secondary-color" class="form-control" value="#2575fc">
+                </div>
+                <button class="btn btn-primary btn-block" id="save-settings">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample pet data (based on Elvebredd values)
+        let pets = [
+            { id: 1, name: "Shadow Dragon", value: "High Tier Legendary", description: "From the 2019 Halloween Event. Extremely rare and valuable.", rarity: "legendary", icon: "🐉", type: "pet" },
+            { id: 2, name: "Giraffe", value: "High Tier Legendary", description: "From the Safari Egg. Very hard to find in trades.", rarity: "legendary", icon: "🦒", type: "pet" },
+            { id: 3, name: "Bat Dragon", value: "High Tier Legendary", description: "From the 2019 Halloween Event. Highly sought after.", rarity: "legendary", icon: "🦇", type: "pet" },
+            { id: 4, name: "Frost Dragon", value: "High Tier Legendary", description: "From the 2019 Christmas Event. Very popular pet.", rarity: "legendary", icon: "❄️", type: "pet" },
+            { id: 5, name: "Owl", value: "High Tier Legendary", description: "From the Farm Egg. Great demand in trading.", rarity: "legendary", icon: "🦉", type: "pet" },
+            { id: 6, name: "Parrot", value: "Mid Tier Legendary", description: "From the Jungle Egg. Colorful and popular.", rarity: "legendary", icon: "🦜", type: "pet" },
+            { id: 7, name: "Evil Unicorn", value: "Mid Tier Legendary", description: "From the 2019 Halloween Event. Dark version of unicorn.", rarity: "legendary", icon: "🦄", type: "pet" },
+            { id: 8, name: "Crow", value: "Mid Tier Legendary", description: "From the Farm Egg. Dark and mysterious.", rarity: "legendary", icon: "🐦", type: "pet" },
+            { id: 9, name: "Arctic Reindeer", value: "Mid Tier Legendary", description: "From the 2019 Christmas Event. Festive and rare.", rarity: "legendary", icon: "🦌", type: "pet" },
+            { id: 10, name: "King Monkey", value: "Mid Tier Legendary", description: "From the Monkey Fairground Event. Royal primate.", rarity: "legendary", icon: "🐵", type: "pet" },
+            { id: 11, name: "Albino Monkey", value: "Low Tier Legendary", description: "From the Monkey Fairground Event. Rare white monkey.", rarity: "legendary", icon: "🐒", type: "pet" },
+            { id: 12, name: "Blue Dog", value: "High Tier Ultra-Rare", description: "From the 2019 Blue Egg. Very rare dog variant.", rarity: "ultra-rare", icon: "🐕", type: "pet" },
+            { id: 13, name: "Pink Cat", value: "High Tier Ultra-Rare", description: "From the 2019 Pink Egg. Popular cat variant.", rarity: "ultra-rare", icon: "🐈", type: "pet" },
+            { id: 14, name: "Elephant", value: "Mid Tier Ultra-Rare", description: "From the Safari Egg. Large and friendly.", rarity: "ultra-rare", icon: "🐘", type: "pet" },
+            { id: 15, name: "Cow", value: "Mid Tier Ultra-Rare", description: "From the Farm Egg. Classic farm animal.", rarity: "ultra-rare", icon: "🐄", type: "pet" },
+            { id: 16, name: "Hedgehog", value: "Mid Tier Ultra-Rare", description: "From the 2019 Christmas Event. Spiky and cute.", rarity: "ultra-rare", icon: "🦔", type: "pet" },
+            { id: 17, name: "Dalmatian", value: "Mid Tier Ultra-Rare", description: "From the 2021 Halloween Event. Spotted dog.", rarity: "ultra-rare", icon: "🐶", type: "pet" },
+            { id: 18, name: "Flamingo", value: "Low Tier Ultra-Rare", description: "From the Safari Egg. Pink tropical bird.", rarity: "ultra-rare", icon: "🦩", type: "pet" },
+            { id: 19, name: "Lion", value: "Low Tier Ultra-Rare", description: "From the Safari Egg. King of the jungle.", rarity: "ultra-rare", icon: "🦁", type: "pet" },
+            { id: 20, name: "Platypus", value: "Low Tier Ultra-Rare", description: "From the Jungle Egg. Unique Australian animal.", rarity: "ultra-rare", icon: "🦆", type: "pet" }
+        ];
+
+        // Sample egg data
+        let eggs = [
+            { id: 101, name: "Blue Egg", value: "High Tier Legendary", description: "One of the original eggs from 2019. Very rare and valuable.", rarity: "legendary", icon: "🔵", type: "egg" },
+            { id: 102, name: "Pink Egg", value: "High Tier Legendary", description: "One of the original eggs from 2019. Extremely rare.", rarity: "legendary", icon: "🌸", type: "egg" },
+            { id: 103, name: "Safari Egg", value: "High Tier Legendary", description: "From the 2019 Safari Event. Contains exclusive safari pets.", rarity: "legendary", icon: "🦒", type: "egg" },
+            { id: 104, name: "Jungle Egg", value: "High Tier Legendary", description: "From the 2019 Jungle Event. Contains jungle-themed pets.", rarity: "legendary", icon: "🌴", type: "egg" },
+            { id: 105, name: "Farm Egg", value: "Mid Tier Legendary", description: "From the 2019 Farm Event. Contains farm animals.", rarity: "legendary", icon: "🚜", type: "egg" },
+            { id: 106, name: "Christmas Egg", value: "High Tier Legendary", description: "From the 2019 Christmas Event. Contains festive pets.", rarity: "legendary", icon: "🎄", type: "egg" },
+            { id: 107, name: "Halloween Egg", value: "High Tier Legendary", description: "From the 2019 Halloween Event. Contains spooky pets.", rarity: "legendary", icon: "🎃", type: "egg" },
+            { id: 108, name: "Golden Egg", value: "Mid Tier Legendary", description: "Obtained through the Star Rewards. Contains a golden pet.", rarity: "legendary", icon: "🟡", type: "egg" },
+            { id: 109, name: "Diamond Egg", value: "Mid Tier Legendary", description: "Obtained through the Star Rewards. Contains a diamond pet.", rarity: "legendary", icon: "💎", type: "egg" },
+            { id: 110, name: "Fossil Egg", value: "Low Tier Ultra-Rare", description: "Contains prehistoric pets like dinosaurs.", rarity: "ultra-rare", icon: "🦖", type: "egg" },
+            { id: 111, name: "Ocean Egg", value: "Mid Tier Rare", description: "Contains aquatic pets like sharks and dolphins.", rarity: "rare", icon: "🌊", type: "egg" },
+            { id: 112, name: "Mythic Egg", value: "Low Tier Rare", description: "Contains mythical creatures and pets.", rarity: "rare", icon: "🐲", type: "egg" },
+            { id: 113, name: "Woodland Egg", value: "Low Tier Rare", description: "Contains forest and woodland creatures.", rarity: "rare", icon: "🌲", type: "egg" },
+            { id: 114, name: "Japan Egg", value: "Mid Tier Ultra-Rare", description: "From the Japan Update. Contains Japanese-themed pets.", rarity: "ultra-rare", icon: "🗾", type: "egg" },
+            { id: 115, name: "Southeast Asia Egg", value: "Mid Tier Ultra-Rare", description: "From the Southeast Asia Update. Contains regional pets.", rarity: "ultra-rare", icon: "🌏", type: "egg" },
+            { id: 116, name: "Royal Egg", value: "Mid Tier Ultra-Rare", description: "Available in the Nursery. Contains various pets.", rarity: "ultra-rare", icon: "👑", type: "egg" },
+            { id: 117, name: "Pet Egg", value: "Common", description: "Basic egg available in the Nursery. Contains common pets.", rarity: "common", icon: "🥚", type: "egg" },
+            { id: 118, name: "Cracked Egg", value: "Common", description: "Cheapest egg available. Contains common pets.", rarity: "common", icon: "🐣", type: "egg" }
+        ];
+
+        // DOM Elements
+        const petsContainer = document.getElementById('pets-container');
+        const eggsContainer = document.getElementById('eggs-container');
+        const adminModal = document.getElementById('admin-modal');
+        const adminToggle = document.getElementById('admin-toggle');
+        const closeAdmin = document.getElementById('close-admin');
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const petList = document.getElementById('pet-list');
+        const eggList = document.getElementById('egg-list');
+        const addPetBtn = document.getElementById('add-pet');
+        const addEggBtn = document.getElementById('add-egg');
+        const saveContentBtn = document.getElementById('save-content');
+        const saveSettingsBtn = document.getElementById('save-settings');
+        const websiteLink = document.getElementById('website-link');
+        const copyLinkBtn = document.getElementById('copy-link');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Initialize the website
+        function init() {
+            displayPets();
+            displayEggs();
+            updatePetList();
+            updateEggList();
+            loadContent();
+            loadSettings();
+            generateLink();
+            
+            // Event listeners
+            adminToggle.addEventListener('click', toggleAdminModal);
+            closeAdmin.addEventListener('click', toggleAdminModal);
+            
+            // Tab switching
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Add item functionality
+            addPetBtn.addEventListener('click', addPet);
+            addEggBtn.addEventListener('click', addEgg);
+            
+            // Save content
+            saveContentBtn.addEventListener('click', saveContent);
+            
+            // Save settings
+            saveSettingsBtn.addEventListener('click', saveSettings);
+            
+            // Copy link functionality
+            copyLinkBtn.addEventListener('click', copyLink);
+            
+            // Search functionality
+            searchBtn.addEventListener('click', searchItems);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchItems();
+                }
+            });
+            
+            // Filter functionality
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons in the same group
+                    const group = this.parentElement;
+                    group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Apply filters
+                    applyFilters();
+                });
+            });
+        }
+
+        // Generate and display the website link
+        function generateLink() {
+            const currentUrl = window.location.href;
+            websiteLink.innerHTML = `<a href="${currentUrl}" target="_blank">${currentUrl}</a>`;
+        }
+
+        // Copy the website link to clipboard
+        function copyLink() {
+            const currentUrl = window.location.href;
+            navigator.clipboard.writeText(currentUrl).then(() => {
+                // Change button text temporarily
+                const originalText = copyLinkBtn.textContent;
+                copyLinkBtn.textContent = "Copied!";
+                setTimeout(() => {
+                    copyLinkBtn.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy link. Please copy it manually.');
+            });
+        }
+
+        // Display pets on the page
+        function displayPets() {
+            petsContainer.innerHTML = '';
+            
+            if (pets.length === 0) {
+                petsContainer.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 20px;">No pets found.</p>';
+                return;
+            }
+            
+            pets.forEach(pet => {
+                const petCard = document.createElement('div');
+                petCard.className = 'item-card';
+                petCard.setAttribute('data-type', 'pet');
+                petCard.setAttribute('data-rarity', pet.rarity);
+                petCard.innerHTML = `
+                    <div class="item-image">${pet.icon}</div>
+                    <div class="item-info">
+                        <h3 class="item-name">${pet.name}</h3>
+                        <div class="item-value">Value: ${pet.value}</div>
+                        <p class="item-description">${pet.description}</p>
+                        <span class="item-rarity rarity-${pet.rarity}">${pet.rarity.replace('-', ' ')}</span>
+                    </div>
+                `;
+                petsContainer.appendChild(petCard);
+            });
+        }
+
+        // Display eggs on the page
+        function displayEggs() {
+            eggsContainer.innerHTML = '';
+            
+            if (eggs.length === 0) {
+                eggsContainer.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 20px;">No eggs found.</p>';
+                return;
+            }
+            
+            eggs.forEach(egg => {
+                const eggCard = document.createElement('div');
+                eggCard.className = 'item-card';
+                eggCard.setAttribute('data-type', 'egg');
+                eggCard.setAttribute('data-rarity', egg.rarity);
+                eggCard.innerHTML = `
+                    <div class="item-image">${egg.icon}</div>
+                    <div class="item-info">
+                        <h3 class="item-name">${egg.name}</h3>
+                        <div class="item-value">Value: ${egg.value}</div>
+                        <p class="item-description">${egg.description}</p>
+                        <span class="item-rarity rarity-${egg.rarity}">${egg.rarity.replace('-', ' ')}</span>
+                    </div>
+                `;
+                eggsContainer.appendChild(eggCard);
+            });
+        }
+
+        // Update the pet list in the admin panel
+        function updatePetList() {
+            petList.innerHTML = '';
+            
+            pets.forEach(pet => {
+                const listItem = document.createElement('div');
+                listItem.className = 'item-list-item';
+                listItem.innerHTML = `
+                    <div>
+                        <strong>${pet.name}</strong><br>
+                        <small>${pet.value}</small>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-edit" data-id="${pet.id}">Edit</button>
+                        <button class="btn-delete" data-id="${pet.id}">Delete</button>
+                    </div>
+                `;
+                petList.appendChild(listItem);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.btn-edit').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const petId = parseInt(this.getAttribute('data-id'));
+                    editPet(petId);
+                });
+            });
+            
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const petId = parseInt(this.getAttribute('data-id'));
+                    deletePet(petId);
+                });
+            });
+        }
+
+        // Update the egg list in the admin panel
+        function updateEggList() {
+            eggList.innerHTML = '';
+            
+            eggs.forEach(egg => {
+                const listItem = document.createElement('div');
+                listItem.className = 'item-list-item';
+                listItem.innerHTML = `
+                    <div>
+                        <strong>${egg.name}</strong><br>
+                        <small>${egg.value}</small>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-edit" data-id="${egg.id}">Edit</button>
+                        <button class="btn-delete" data-id="${egg.id}">Delete</button>
+                    </div>
+                `;
+                eggList.appendChild(listItem);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.btn-edit').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const eggId = parseInt(this.getAttribute('data-id'));
+                    editEgg(eggId);
+                });
+            });
+            
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const eggId = parseInt(this.getAttribute('data-id'));
+                    deleteEgg(eggId);
+                });
+            });
+        }
+
+        // Add a new pet
+        function addPet() {
+            const name = document.getElementById('pet-name').value;
+            const value = document.getElementById('pet-value').value;
+            const description = document.getElementById('pet-description').value;
+            const rarity = document.getElementById('pet-rarity').value;
+            const icon = document.getElementById('pet-icon').value;
+            
+            if (name && value && description && rarity && icon) {
+                const newPet = {
+                    id: pets.length > 0 ? Math.max(...pets.map(p => p.id)) + 1 : 1,
+                    name,
+                    value,
+                    description,
+                    rarity,
+                    icon,
+                    type: "pet"
+                };
+                
+                pets.push(newPet);
+                displayPets();
+                updatePetList();
+                
+                // Clear the form
+                document.getElementById('pet-name').value = '';
+                document.getElementById('pet-value').value = '';
+                document.getElementById('pet-description').value = '';
+                document.getElementById('pet-rarity').value = 'common';
+                document.getElementById('pet-icon').value = '';
+                
+                alert('Pet added successfully!');
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+
+        // Add a new egg
+        function addEgg() {
+            const name = document.getElementById('egg-name').value;
+            const value = document.getElementById('egg-value').value;
+            const description = document.getElementById('egg-description').value;
+            const rarity = document.getElementById('egg-rarity').value;
+            const icon = document.getElementById('egg-icon').value;
+            
+            if (name && value && description && rarity && icon) {
+                const newEgg = {
+                    id: eggs.length > 0 ? Math.max(...eggs.map(e => e.id)) + 1 : 101,
+                    name,
+                    value,
+                    description,
+                    rarity,
+                    icon,
+                    type: "egg"
+                };
+                
+                eggs.push(newEgg);
+                displayEggs();
+                updateEggList();
+                
+                // Clear the form
+                document.getElementById('egg-name').value = '';
+                document.getElementById('egg-value').value = '';
+                document.getElementById('egg-description').value = '';
+                document.getElementById('egg-rarity').value = 'common';
+                document.getElementById('egg-icon').value = '';
+                
+                alert('Egg added successfully!');
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+
+        // Edit an existing pet
+        function editPet(petId) {
+            const pet = pets.find(p => p.id === petId);
+            if (pet) {
+                document.getElementById('pet-name').value = pet.name;
+                document.getElementById('pet-value').value = pet.value;
+                document.getElementById('pet-description').value = pet.description;
+                document.getElementById('pet-rarity').value = pet.rarity;
+                document.getElementById('pet-icon').value = pet.icon;
+                
+                // Change add button to update button temporarily
+                addPetBtn.textContent = 'Update Pet';
+                addPetBtn.onclick = function() {
+                    updatePet(petId);
+                };
+            }
+        }
+
+        // Edit an existing egg
+        function editEgg(eggId) {
+            const egg = eggs.find(e => e.id === eggId);
+            if (egg) {
+                document.getElementById('egg-name').value = egg.name;
+                document.getElementById('egg-value').value = egg.value;
+                document.getElementById('egg-description').value = egg.description;
+                document.getElementById('egg-rarity').value = egg.rarity;
+                document.getElementById('egg-icon').value = egg.icon;
+                
+                // Change add button to update button temporarily
+                addEggBtn.textContent = 'Update Egg';
+                addEggBtn.onclick = function() {
+                    updateEgg(eggId);
+                };
+            }
+        }
+
+        // Update an existing pet
+        function updatePet(petId) {
+            const name = document.getElementById('pet-name').value;
+            const value = document.getElementById('pet-value').value;
+            const description = document.getElementById('pet-description').value;
+            const rarity = document.getElementById('pet-rarity').value;
+            const icon = document.getElementById('pet-icon').value;
+            
+            if (name && value && description && rarity && icon) {
+                const petIndex = pets.findIndex(p => p.id === petId);
+                if (petIndex !== -1) {
+                    pets[petIndex] = {
+                        id: petId,
+                        name,
+                        value,
+                        description,
+                        rarity,
+                        icon,
+                        type: "pet"
+                    };
+                    
+                    displayPets();
+                    updatePetList();
+                    
+                    // Clear the form and reset button
+                    document.getElementById('pet-name').value = '';
+                    document.getElementById('pet-value').value = '';
+                    document.getElementById('pet-description').value = '';
+                    document.getElementById('pet-rarity').value = 'common';
+                    document.getElementById('pet-icon').value = '';
+                    
+                    addPetBtn.textContent = 'Add Pet';
+                    addPetBtn.onclick = addPet;
+                    
+                    alert('Pet updated successfully!');
+                }
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+
+        // Update an existing egg
+        function updateEgg(eggId) {
+            const name = document.getElementById('egg-name').value;
+            const value = document.getElementById('egg-value').value;
+            const description = document.getElementById('egg-description').value;
+            const rarity = document.getElementById('egg-rarity').value;
+            const icon = document.getElementById('egg-icon').value;
+            
+            if (name && value && description && rarity && icon) {
+                const eggIndex = eggs.findIndex(e => e.id === eggId);
+                if (eggIndex !== -1) {
+                    eggs[eggIndex] = {
+                        id: eggId,
+                        name,
+                        value,
+                        description,
+                        rarity,
+                        icon,
+                        type: "egg"
+                    };
+                    
+                    displayEggs();
+                    updateEggList();
+                    
+                    // Clear the form and reset button
+                    document.getElementById('egg-name').value = '';
+                    document.getElementById('egg-value').value = '';
+                    document.getElementById('egg-description').value = '';
+                    document.getElementById('egg-rarity').value = 'common';
+                    document.getElementById('egg-icon').value = '';
+                    
+                    addEggBtn.textContent = 'Add Egg';
+                    addEggBtn.onclick = addEgg;
+                    
+                    alert('Egg updated successfully!');
+                }
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+
+        // Delete a pet
+        function deletePet(petId) {
+            if (confirm('Are you sure you want to delete this pet?')) {
+                pets = pets.filter(p => p.id !== petId);
+                displayPets();
+                updatePetList();
+                alert('Pet deleted successfully!');
+            }
+        }
+
+        // Delete an egg
+        function deleteEgg(eggId) {
+            if (confirm('Are you sure you want to delete this egg?')) {
+                eggs = eggs.filter(e => e.id !== eggId);
+                displayEggs();
+                updateEggList();
+                alert('Egg deleted successfully!');
+            }
+        }
+
+        // Toggle admin modal
+        function toggleAdminModal() {
+            adminModal.style.display = adminModal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Switch tabs in admin panel
+        function switchTab(tabId) {
+            // Remove active class from all tabs and contents
+            adminTabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Add active class to selected tab and content
+            document.querySelector(`.admin-tab[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(`${tabId}-tab`).classList.add('active');
+        }
+
+        // Load content from localStorage
+        function loadContent() {
+            const savedTitle = localStorage.getItem('siteTitle');
+            const savedHeroTitle = localStorage.getItem('heroTitle');
+            const savedHeroDescription = localStorage.getItem('heroDescription');
+            
+            if (savedTitle) {
+                document.querySelector('.logo span:last-child').textContent = savedTitle;
+                document.getElementById('site-title').value = savedTitle;
+            }
+            
+            if (savedHeroTitle) {
+                document.querySelector('.hero h1').textContent = savedHeroTitle;
+                document.getElementById('hero-title').value = savedHeroTitle;
+            }
+            
+            if (savedHeroDescription) {
+                document.querySelector('.hero p').textContent = savedHeroDescription;
+                document.getElementById('hero-description').value = savedHeroDescription;
+            }
+        }
+
+        // Save content to localStorage
+        function saveContent() {
+            const siteTitle = document.getElementById('site-title').value;
+            const heroTitle = document.getElementById('hero-title').value;
+            const heroDescription = document.getElementById('hero-description').value;
+            
+            localStorage.setItem('siteTitle', siteTitle);
+            localStorage.setItem('heroTitle', heroTitle);
+            localStorage.setItem('heroDescription', heroDescription);
+            
+            document.querySelector('.logo span:last-child').textContent = siteTitle;
+            document.querySelector('.hero h1').textContent = heroTitle;
+            document.querySelector('.hero p').textContent = heroDescription;
+            
+            alert('Content saved successfully!');
+        }
+
+        // Load settings from localStorage
+        function loadSettings() {
+            const savedPrimary = localStorage.getItem('primaryColor');
+            const savedSecondary = localStorage.getItem('secondaryColor');
+            
+            if (savedPrimary) {
+                document.documentElement.style.setProperty('--primary', savedPrimary);
+                document.getElementById('primary-color').value = savedPrimary;
+            }
+            
+            if (savedSecondary) {
+                document.documentElement.style.setProperty('--secondary', savedSecondary);
+                document.getElementById('secondary-color').value = savedSecondary;
+            }
+        }
+
+        // Save settings to localStorage
+        function saveSettings() {
+            const primaryColor = document.getElementById('primary-color').value;
+            const secondaryColor = document.getElementById('secondary-color').value;
+            
+            localStorage.setItem('primaryColor', primaryColor);
+            localStorage.setItem('secondaryColor', secondaryColor);
+            
+            document.documentElement.style.setProperty('--primary', primaryColor);
+            document.documentElement.style.setProperty('--secondary', secondaryColor);
+            
+            alert('Settings saved successfully!');
+        }
+
+        // Search items
+        function searchItems() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            // Filter pets
+            const filteredPets = pets.filter(pet => 
+                pet.name.toLowerCase().includes(searchTerm) || 
+                pet.value.toLowerCase().includes(searchTerm) ||
+                pet.description.toLowerCase().includes(searchTerm) ||
+                pet.rarity.toLowerCase().includes(searchTerm)
+            );
+            
+            // Filter eggs
+            const filteredEggs = eggs.filter(egg => 
+                egg.name.toLowerCase().includes(searchTerm) || 
+                egg.value.toLowerCase().includes(searchTerm) ||
+                egg.description.toLowerCase().includes(searchTerm) ||
+                egg.rarity.toLowerCase().includes(searchTerm)
+            );
+            
+            // Display filtered results
+            displayFilteredItems(filteredPets, filteredEggs);
+        }
+
+        // Display filtered items
+        function displayFilteredItems(filteredPets, filteredEggs) {
+            petsContainer.innerHTML = '';
+            eggsContainer.innerHTML = '';
+            
+            if (filteredPets.length === 0 && filteredEggs.length === 0) {
+                petsContainer.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 20px;">No items found matching your search.</p>';
+                return;
+            }
+            
+            // Display filtered pets
+            if (filteredPets.length > 0) {
+                filteredPets.forEach(pet => {
+                    const petCard = document.createElement('div');
+                    petCard.className = 'item-card';
+                    petCard.setAttribute('data-type', 'pet');
+                    petCard.setAttribute('data-rarity', pet.rarity);
+                    petCard.innerHTML = `
+                        <div class="item-image">${pet.icon}</div>
+                        <div class="item-info">
+                            <h3 class="item-name">${pet.name}</h3>
+                            <div class="item-value">Value: ${pet.value}</div>
+                            <p class="item-description">${pet.description}</p>
+                            <span class="item-rarity rarity-${pet.rarity}">${pet.rarity.replace('-', ' ')}</span>
+                        </div>
+                    `;
+                    petsContainer.appendChild(petCard);
+                });
+            } else {
+                petsContainer.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 20px;">No pets found matching your search.</p>';
+            }
+            
+            // Display filtered eggs
+            if (filteredEggs.length > 0) {
+                filteredEggs.forEach(egg => {
+                    const eggCard = document.createElement('div');
+                    eggCard.className = 'item-card';
+                    eggCard.setAttribute('data-type', 'egg');
+                    eggCard.setAttribute('data-rarity', egg.rarity);
+                    eggCard.innerHTML = `
+                        <div class="item-image">${egg.icon}</div>
+                        <div class="item-info">
+                            <h3 class="item-name">${egg.name}</h3>
+                            <div class="item-value">Value: ${egg.value}</div>
+                            <p class="item-description">${egg.description}</p>
+                            <span class="item-rarity rarity-${egg.rarity}">${egg.rarity.replace('-', ' ')}</span>
+                        </div>
+                    `;
+                    eggsContainer.appendChild(eggCard);
+                });
+            } else {
+                eggsContainer.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 20px;">No eggs found matching your search.</p>';
+            }
+        }
+
+        // Apply filters based on selected buttons
+        function applyFilters() {
+            const typeFilter = document.querySelector('.filter-btn[data-filter].active').getAttribute('data-filter');
+            const rarityFilter = document.querySelector('.filter-btn[data-rarity].active').getAttribute('data-rarity');
+            
+            // Show/hide sections based on type filter
+            if (typeFilter === 'pets') {
+                document.getElementById('pets').style.display = 'block';
+                document.getElementById('eggs').style.display = 'none';
+            } else if (typeFilter === 'eggs') {
+                document.getElementById('pets').style.display = 'none';
+                document.getElementById('eggs').style.display = 'block';
+            } else {
+                document.getElementById('pets').style.display = 'block';
+                document.getElementById('eggs').style.display = 'block';
+            }
+            
+            // Apply rarity filter to visible items
+            const allItems = document.querySelectorAll('.item-card');
+            allItems.forEach(item => {
+                const itemRarity = item.getAttribute('data-rarity');
+                const itemType = item.getAttribute('data-type');
+                const parentSection = item.closest('section');
+                
+                let shouldShow = true;
+                
+                // Check type filter
+                if (typeFilter === 'pets' && itemType !== 'pet') shouldShow = false;
+                if (typeFilter === 'eggs' && itemType !== 'egg') shouldShow = false;
+                
+                // Check rarity filter
+                if (rarityFilter !== 'all' && itemRarity !== rarityFilter) shouldShow = false;
+                
+                // Show/hide item
+                if (shouldShow && parentSection.style.display !== 'none') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize the website when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
